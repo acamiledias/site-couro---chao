@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Couro & Chão — Calçados de couro feitos à mão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1C1410;
+    --bg-alt: #251B14;
+    --panel: #2E2117;
+    --ink: #EFE6D8;
+    --ink-dim: #B7A996;
+    --leather: #A9702F;
+    --leather-deep: #7A4E20;
+    --rust: #8B3A3A;
+    --gold: #C9A227;
+    --line: rgba(239,230,216,0.14);
+    --grain-op: 0.05;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:999;
+    opacity:var(--grain-op);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0;
+    transition:background .4s ease, padding .4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(28,20,16,0.92);
+    backdrop-filter:blur(6px);
+    padding:14px 0;
+    border-color:var(--line);
+  }
+  header .wrap{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ display:flex; align-items:center; gap:10px; }
+  .logo svg{ width:38px; height:38px; }
+  .logo-text{ font-family:'Fraunces', serif; font-size:19px; letter-spacing:0.01em; }
+  .logo-text b{ color:var(--gold); font-weight:600; }
+  nav ul{ display:flex; gap:34px; list-style:none; }
+  nav a{
+    font-size:14px; color:var(--ink-dim);
+    position:relative; padding-bottom:4px;
+    transition:color .25s ease;
+  }
+  nav a:hover{ color:var(--ink); }
+  nav a::after{
+    content:""; position:absolute; left:0; bottom:0;
+    width:0; height:1px; background:var(--gold);
+    transition:width .3s ease;
+  }
+  nav a:hover::after{ width:100%; }
+  @media(max-width:760px){ nav{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    position:relative;
+    padding-top:120px;
+    background:
+      radial-gradient(ellipse 900px 500px at 82% 18%, rgba(169,112,47,0.16), transparent 60%),
+      radial-gradient(ellipse 700px 600px at 8% 90%, rgba(139,58,58,0.14), transparent 60%);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(42px, 6vw, 76px);
+    line-height:1.03;
+    max-width:11ch;
+  }
+  .hero h1 em{ font-style:italic; color:var(--leather); }
+  .hero p.lead{
+    margin-top:26px; max-width:44ch;
+    font-size:18px; color:var(--ink-dim);
+  }
+  .cta-row{ margin-top:38px; display:flex; gap:18px; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; padding:15px 30px;
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    letter-spacing:0.06em; text-transform:uppercase;
+    border-radius:2px;
+    transition:transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-solid{ background:var(--leather); color:#1C1410; }
+  .btn-solid:hover{ background:var(--gold); transform:translateY(-2px); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+
+  .stamp-wrap{ display:flex; justify-content:center; }
+  .stamp{ width:min(320px, 80vw); height:min(320px, 80vw); }
+  .stamp .ring-text{ font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.25em; fill:var(--ink-dim); text-transform:uppercase; }
+  .stamp .core{ fill:none; stroke:var(--leather); }
+  .stamp-anim{ animation:spin 40s linear infinite; transform-origin:50% 50%; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:120px 0; position:relative; }
+  .section-head{ max-width:640px; margin-bottom:64px; }
+  .section-head h2{ font-size:clamp(30px,4vw,44px); margin-top:14px; }
+  .divider{ height:1px; background:var(--line); }
+
+  /* ---------- SOBRE ---------- */
+  .sobre{ background:var(--bg-alt); }
+  .sobre-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center; }
+  .hide-panel{
+    aspect-ratio:4/5; border-radius:3px; position:relative; overflow:hidden;
+    background:
+      linear-gradient(160deg, #4A3218, #2A1B0E 60%, #1C1410);
+  }
+  .hide-panel::before{
+    content:""; position:absolute; inset:0;
+    background-image:repeating-linear-gradient(115deg, rgba(0,0,0,0.12) 0 2px, transparent 2px 26px);
+  }
+  .hide-panel::after{
+    content:"COURO CURTIDO À MÃO — LOTE 07";
+    position:absolute; left:18px; bottom:18px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    letter-spacing:0.1em; color:rgba(239,230,216,0.55);
+  }
+  .sobre p{ color:var(--ink-dim); margin-top:20px; max-width:52ch; }
+  .stat-row{ display:flex; gap:44px; margin-top:38px; flex-wrap:wrap; }
+  .stat b{ display:block; font-family:'Fraunces', serif; font-size:32px; color:var(--gold); }
+  .stat span{ font-size:13px; color:var(--ink-dim); }
+
+  /* ---------- PROCESSO ---------- */
+  .processo-list{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+  .processo-item{
+    padding:34px 26px 0 0; border-top:1px solid var(--line); padding-top:26px;
+    position:relative;
+  }
+  .processo-item .num{
+    font-family:'IBM Plex Mono', monospace; color:var(--leather); font-size:13px;
+  }
+  .processo-item h3{ font-size:20px; margin:14px 0 10px; }
+  .processo-item p{ color:var(--ink-dim); font-size:14.5px; }
+  @media(max-width:900px){ .processo-list{ grid-template-columns:1fr 1fr; row-gap:34px; } }
+  @media(max-width:560px){ .processo-list{ grid-template-columns:1fr; } }
+
+  /* ---------- PRODUTOS ---------- */
+  .prod-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px; }
+  .prod-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:3px;
+    overflow:hidden; transition:transform .3s ease, border-color .3s ease;
+    position:relative;
+  }
+  .prod-card:hover{ transform:translateY(-6px); border-color:var(--leather); }
+  .prod-photo{
+    aspect-ratio:1/1; position:relative;
+    background:linear-gradient(155deg,#3A2814,#20150C);
+  }
+  .prod-photo svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .prod-card:hover .corner-mark{ opacity:1; transform:scale(1); }
+  .corner-mark{
+    position:absolute; top:10px; right:10px; width:34px; height:34px;
+    opacity:0; transform:scale(0.6); transition:all .3s ease;
+  }
+  .prod-info{ padding:20px; }
+  .prod-info h3{ font-size:18px; font-weight:500; }
+  .prod-info .tag{ font-size:13px; color:var(--ink-dim); margin-top:4px; }
+  .prod-info .price-row{ display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+  .price{ font-family:'IBM Plex Mono', monospace; color:var(--gold); font-size:15px; }
+  .ver{ font-size:12px; color:var(--ink-dim); border-bottom:1px solid var(--line); }
+  .prod-card:hover .ver{ color:var(--leather); border-color:var(--leather); }
+  @media(max-width:980px){ .prod-grid{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:560px){ .prod-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- SELO ---------- */
+  .selo{ background:var(--bg-alt); text-align:center; }
+  .selo-inner{ max-width:620px; margin:0 auto; }
+  .selo-badge{ width:150px; height:150px; margin:0 auto 34px; }
+  .selo h2{ font-size:clamp(26px,3.4vw,36px); }
+  .selo p{ color:var(--ink-dim); margin-top:18px; }
+
+  /* ---------- CONTATO ---------- */
+  footer{ background:#150F0B; padding:80px 0 34px; }
+  .footer-grid{ display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:50px; }
+  footer h3{ font-size:22px; max-width:16ch; }
+  footer p{ color:var(--ink-dim); margin-top:16px; max-width:34ch; font-size:14.5px; }
+  .newsletter{ display:flex; margin-top:24px; max-width:360px; border:1px solid var(--line); border-radius:2px; overflow:hidden; }
+  .newsletter input{
+    flex:1; background:transparent; border:none; padding:13px 14px;
+    color:var(--ink); font-family:'Work Sans'; font-size:14px; outline:none;
+  }
+  .newsletter button{
+    background:var(--leather); border:none; padding:0 20px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.05em;
+    color:#1C1410; cursor:pointer; text-transform:uppercase;
+  }
+  .newsletter button:hover{ background:var(--gold); }
+  .foot-col h4{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em; color:var(--gold); text-transform:uppercase; margin-bottom:16px; }
+  .foot-col ul{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .foot-col a{ color:var(--ink-dim); font-size:14.5px; transition:color .2s ease; }
+  .foot-col a:hover{ color:var(--ink); }
+  .foot-bottom{
+    margin-top:70px; padding-top:24px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:12.5px; color:var(--ink-dim); font-family:'IBM Plex Mono', monospace;
+  }
+
+  @media(max-width:900px){
+    .hero-grid, .sobre-grid{ grid-template-columns:1fr; }
+    .stamp-wrap{ order:-1; }
+    .footer-grid{ grid-template-columns:1fr; }
+  }
+  @media(prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  /* ---------- MODAL ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:200;
+    background:rgba(12,8,6,0.72);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .modal-overlay.open{ opacity:1; pointer-events:auto; }
+  .modal-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:4px;
+    max-width:560px; width:100%; max-height:80vh; overflow-y:auto;
+    padding:44px 40px; position:relative;
+    transform:translateY(14px); transition:transform .25s ease;
+  }
+  .modal-overlay.open .modal-box{ transform:translateY(0); }
+  .modal-close{
+    position:absolute; top:18px; right:18px;
+    background:none; border:none; color:var(--ink-dim);
+    font-size:16px; cursor:pointer; line-height:1;
+    width:32px; height:32px; border-radius:50%;
+    transition:color .2s ease, background .2s ease;
+  }
+  .modal-close:hover{ color:var(--ink); background:rgba(239,230,216,0.06); }
+  #modalContent .eyebrow{ display:block; margin-bottom:10px; }
+  #modalContent h2{ font-size:26px; margin-bottom:18px; }
+  #modalContent p{ color:var(--ink-dim); margin-bottom:14px; font-size:15px; }
+  #modalContent table{ width:100%; border-collapse:collapse; margin-top:18px; font-family:'IBM Plex Mono', monospace; font-size:13px; }
+  #modalContent th{ text-align:left; color:var(--gold); font-weight:500; padding:8px 6px; border-bottom:1px solid var(--line); }
+  #modalContent td{ padding:8px 6px; border-bottom:1px solid var(--line); color:var(--ink-dim); }
+  #modalContent ul{ margin:14px 0 0 18px; color:var(--ink-dim); font-size:15px; }
+  #modalContent li{ margin-bottom:8px; }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="none" stroke="#A9702F" stroke-width="1.4"/><circle cx="30" cy="30" r="21" fill="none" stroke="#C9A227" stroke-width="1"/><text x="30" y="26" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="#EFE6D8">C&C</text><text x="30" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1" fill="#B7A996">SERTAO • 1994</text></svg>
+      <span class="logo-text">Couro <b>&</b> Chão</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#colecao">Coleção</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a href="#colecao" class="btn btn-ghost" style="padding:10px 20px;">Ver coleção</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal" id="heroText">
+      <p class="eyebrow">Curtido, cortado e costurado no sertão</p>
+      <h1>Cada par carrega o <em>chão</em> de onde veio.</h1>
+      <p class="lead">Botas e sandálias de couro legítimo, feitas à mão por famílias de curtidores e vaqueiros do interior. Sem fábrica, sem pressa — só o tempo que o couro pede.</p>
+      <div class="cta-row">
+        <a href="#colecao" class="btn btn-solid">Ver a coleção</a>
+        <a href="#processo" class="btn btn-ghost">Como fazemos</a>
+      </div>
+    </div>
+    <div class="stamp-wrap reveal" id="heroStamp">
+      <svg class="stamp" viewBox="0 0 200 200">
+        <g class="stamp-anim">
+          <path id="ringPath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0" fill="none"/>
+          <text class="ring-text"><textPath href="#ringPath" startOffset="0%">Couro & Chão • Feito à mão • Sertão da Bahia • </textPath></text>
+        </g>
+        <circle class="core" cx="100" cy="100" r="58" stroke-width="1"/>
+        <circle class="core" cx="100" cy="100" r="52" stroke-width="0.6"/>
+        <text x="100" y="96" text-anchor="middle" font-family="Fraunces, serif" font-size="22" fill="#EFE6D8">C&amp;C</text>
+        <text x="100" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="2" fill="#B7A996">GARANTIA VITALÍCIA</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="wrap sobre-grid">
+    <div class="hide-panel reveal"></div>
+    <div class="reveal">
+      <p class="eyebrow">Nossa história</p>
+      <h2>De curtume de família a marca de calçados.</h2>
+      <p>A Couro & Chão nasceu na cozinha de uma casa de taipa, quando Seu Aristides passou a técnica de curtimento vegetal que aprendeu com o pai para a filha, Dona Iracema. O que era calçado para a própria família virou encomenda dos vizinhos, depois da cidade vizinha — e hoje, um ofício que sustenta doze famílias de artesãos no mesmo vale.</p>
+      <p>Usamos apenas couro de curtume vegetal, sem cromo, e cada par leva entre 9 e 14 dias para ficar pronto. Não existem dois pares idênticos — e é assim que deveria ser.</p>
+      <div class="stat-row">
+        <div class="stat"><b>12</b><span>famílias de artesãos</span></div>
+        <div class="stat"><b>30</b><span>anos de ofício</span></div>
+        <div class="stat"><b>11 dias</b><span>tempo médio por par</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">O processo</p>
+      <h2>Do curtume ao seu pé, em quatro etapas.</h2>
+    </div>
+    <div class="processo-list reveal">
+      <div class="processo-item">
+        <span class="num">01</span>
+        <h3>Curtimento</h3>
+        <p>O couro descansa em taninos vegetais de angico e barbatimão por até três semanas, ganhando cor e resistência natural.</p>
+      </div>
+      <div class="processo-item">
+        <span class="num">02</span>
+        <h3>Corte</h3>
+        <p>Cada peça é cortada à mão sobre moldes de papelão que passam de geração em geração dentro do ateliê.</p>
+      </div>
+      <div class="processo-item">
+        <span class="num">03</span>
+        <h3>Costura</h3>
+        <p>Costura dupla com linha encerada, no ponto sela usado tradicionalmente em arreios de vaqueiro.</p>
+      </div>
+      <div class="processo-item">
+        <span class="num">04</span>
+        <h3>Acabamento</h3>
+        <p>Polimento com cera de carnaúba e selo numerado gravado a fogo na sola.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="colecao">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Coleção atual</p>
+      <h2>Feitos para caminhar de verdade.</h2>
+    </div>
+    <div class="prod-grid reveal">
+
+      <div class="prod-card">
+        <div class="prod-photo">
+          <svg viewBox="0 0 100 100"><path d="M20 70 Q20 40 35 30 Q45 24 55 30 L75 45 Q82 50 80 60 L78 72 Q76 76 70 76 L26 76 Q20 76 20 70 Z" fill="none" stroke="#A9702F" stroke-width="1.3" opacity="0.7"/></svg>
+          <svg class="corner-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#C9A227" stroke-width="1"/><text x="20" y="24" text-anchor="middle" font-family="Fraunces, serif" font-size="11" fill="#C9A227">C&amp;C</text></svg>
+        </div>
+        <div class="prod-info">
+          <h3>Bota Vaqueira</h3>
+          <p class="tag">Cano alto, couro rústico</p>
+          <div class="price-row"><span class="price">R$ 689</span><a href="#" class="ver">Ver detalhes</a></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-photo">
+          <svg viewBox="0 0 100 100"><path d="M15 65 Q40 55 60 60 Q78 64 80 70 L78 74 L18 74 Q14 72 15 65 Z" fill="none" stroke="#A9702F" stroke-width="1.3" opacity="0.7"/><line x1="25" y1="60" x2="25" y2="50" stroke="#A9702F" stroke-width="1" opacity="0.5"/></svg>
+          <svg class="corner-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#C9A227" stroke-width="1"/><text x="20" y="24" text-anchor="middle" font-family="Fraunces, serif" font-size="11" fill="#C9A227">C&amp;C</text></svg>
+        </div>
+        <div class="prod-info">
+          <h3>Sandália Jequié</h3>
+          <p class="tag">Tiras trançadas à mão</p>
+          <div class="price-row"><span class="price">R$ 249</span><a href="#" class="ver">Ver detalhes</a></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-photo">
+          <svg viewBox="0 0 100 100"><path d="M18 68 Q22 48 40 42 Q55 38 65 46 L74 58 Q78 64 74 70 L72 74 L22 74 Q17 73 18 68 Z" fill="none" stroke="#A9702F" stroke-width="1.3" opacity="0.7"/></svg>
+          <svg class="corner-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#C9A227" stroke-width="1"/><text x="20" y="24" text-anchor="middle" font-family="Fraunces, serif" font-size="11" fill="#C9A227">C&amp;C</text></svg>
+        </div>
+        <div class="prod-info">
+          <h3>Mocassim Sertão</h3>
+          <p class="tag">Solado costurado, uso diário</p>
+          <div class="price-row"><span class="price">R$ 379</span><a href="#" class="ver">Ver detalhes</a></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-photo">
+          <svg viewBox="0 0 100 100"><path d="M22 72 Q20 42 38 32 Q50 25 60 32 L76 48 Q82 54 79 62 L77 74 Q74 78 68 78 L28 78 Q22 78 22 72 Z" fill="none" stroke="#A9702F" stroke-width="1.3" opacity="0.7"/><path d="M28 45 L34 38" stroke="#8B3A3A" stroke-width="1" opacity="0.6"/></svg>
+          <svg class="corner-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#C9A227" stroke-width="1"/><text x="20" y="24" text-anchor="middle" font-family="Fraunces, serif" font-size="11" fill="#C9A227">C&amp;C</text></svg>
+        </div>
+        <div class="prod-info">
+          <h3>Bota Cangaceira</h3>
+          <p class="tag">Edição limitada, couro escuro</p>
+          <div class="price-row"><span class="price">R$ 819</span><a href="#" class="ver">Ver detalhes</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="selo">
+  <div class="wrap selo-inner reveal">
+    <svg class="selo-badge" viewBox="0 0 150 150">
+      <circle cx="75" cy="75" r="66" fill="none" stroke="#A9702F" stroke-width="1.2"/>
+      <circle cx="75" cy="75" r="58" fill="none" stroke="#C9A227" stroke-width="0.7"/>
+      <text x="75" y="70" text-anchor="middle" font-family="Fraunces, serif" font-size="17" fill="#EFE6D8">Selo de</text>
+      <text x="75" y="90" text-anchor="middle" font-family="Fraunces, serif" font-size="17" fill="#EFE6D8">Origem</text>
+    </svg>
+    <h2>Todo par sai do ateliê com número de série gravado a fogo.</h2>
+    <p>Se um dia a sola gastar, mandamos ressolar — de graça, para sempre. É a garantia de quem faz um par por vez, não uma linha de produção.</p>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Receba as novas remessas antes de todo mundo.</h3>
+        <div class="newsletter">
+          <input type="email" placeholder="seu@email.com">
+          <button type="button">Assinar</button>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Loja</h4>
+        <ul>
+          <li><a href="#colecao">Coleção completa</a></li>
+          <li><a href="#" data-modal="tamanhos">Guia de tamanhos</a></li>
+          <li><a href="#" data-modal="cuidados">Cuidados com o couro</a></li>
+          <li><a href="#" data-modal="trocas">Trocas e devoluções</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ateliê</h4>
+        <ul>
+          <li><a href="#sobre">Nossa história</a></li>
+          <li><a href="#" data-modal="curtume">Visite o curtume</a></li>
+          <li><a href="#" data-modal="contato">Fale conosco</a></li>
+          <li><a href="https://instagram.com/courowechao" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Couro & Chão — Marca fictícia criada para fins de estudo</span>
+      <span>Vale do Sertão, BA</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Fechar">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.querySelector('.newsletter button').addEventListener('click', () => {
+    const input = document.querySelector('.newsletter input');
+    if(input.value.includes('@')){
+      input.value = '';
+      input.placeholder = 'Inscrição recebida ✓';
+    }
+  });
+
+  /* ---------- MODAIS DO RODAPÉ ---------- */
+  const modalData = {
+    tamanhos: `
+      <p class="eyebrow">Loja</p>
+      <h2>Guia de tamanhos</h2>
+      <p>Como cada par é cortado à mão, a numeração segue o padrão brasileiro. Meça o comprimento do pé descalço, do calcanhar ao dedo mais longo, no fim do dia.</p>
+      <table>
+        <tr><th>Numeração BR</th><th>Comprimento do pé</th></tr>
+        <tr><td>34</td><td>21,5 cm</td></tr>
+        <tr><td>35</td><td>22,3 cm</td></tr>
+        <tr><td>36</td><td>23,0 cm</td></tr>
+        <tr><td>37</td><td>23,7 cm</td></tr>
+        <tr><td>38</td><td>24,4 cm</td></tr>
+        <tr><td>39</td><td>25,1 cm</td></tr>
+        <tr><td>40</td><td>25,8 cm</td></tr>
+        <tr><td>41</td><td>26,5 cm</td></tr>
+        <tr><td>42</td><td>27,2 cm</td></tr>
+      </table>
+      <p style="margin-top:16px;">Entre dois tamanhos? Recomendamos arredondar para cima nas botas de cano alto — o couro cru ainda vai ceder um pouco no primeiro uso.</p>
+    `,
+    cuidados: `
+      <p class="eyebrow">Loja</p>
+      <h2>Cuidados com o couro</h2>
+      <p>Couro curtido com tanino vegetal precisa de pouco, mas precisa do jeito certo:</p>
+      <ul>
+        <li>Evite molhar. Se pegar chuva, seque à sombra, longe de fontes de calor direto.</li>
+        <li>Passe cera de carnaúba neutra a cada 2–3 meses de uso frequente.</li>
+        <li>Escove o pó com escova de cerdas macias antes de qualquer produto.</li>
+        <li>Guarde com forma ou papel amassado dentro, para o couro não perder o formato.</li>
+        <li>Não use produtos à base de silicone — eles ressecam o curtimento vegetal com o tempo.</li>
+      </ul>
+    `,
+    trocas: `
+      <p class="eyebrow">Loja</p>
+      <h2>Trocas e devoluções</h2>
+      <p>Como cada par é feito por encomenda, o prazo de arrependimento segue a lei, mas pedimos atenção a alguns pontos:</p>
+      <ul>
+        <li>Até 7 dias corridos após o recebimento, para modelos de numeração padrão.</li>
+        <li>O par não pode ter sido usado na rua — só experimentado em casa, sobre carpete ou pano.</li>
+        <li>Guarde a caixa e o cordão do selo numerado; eles fazem parte da devolução.</li>
+        <li>Peças de couro com corte sob medida ou personalizadas não têm devolução, só troca por defeito de fabricação.</li>
+      </ul>
+      <p style="margin-top:16px;">Para iniciar uma troca, chame no WhatsApp do ateliê com o número do selo gravado na sola.</p>
+    `,
+    curtume: `
+      <p class="eyebrow">Ateliê</p>
+      <h2>Visite o curtume</h2>
+      <p>O ateliê fica no Vale do Sertão, interior da Bahia, e recebe visitas guiadas às sextas e sábados, mediante agendamento — o espaço é pequeno e as famílias trabalham durante a semana.</p>
+      <ul>
+        <li>Duração da visita: cerca de 1h30, com parada nas tinas de curtimento e na sala de costura.</li>
+        <li>Grupos de até 6 pessoas, para não atrapalhar o ritmo do trabalho.</li>
+        <li>Agendamento só pelo WhatsApp do ateliê, com pelo menos 5 dias de antecedência.</li>
+      </ul>
+      <p style="margin-top:16px;">Ao final, todo visitante ganha uma amostra do couro curtido na visita, ainda quente do sol.</p>
+    `,
+    contato: `
+      <p class="eyebrow">Ateliê</p>
+      <h2>Fale conosco</h2>
+      <p>Dúvidas sobre pedido, tamanho ou prazo? É mais rápido pelo WhatsApp — respondemos de segunda a sábado, das 8h às 18h.</p>
+      <table>
+        <tr><th>Canal</th><th>Contato</th></tr>
+        <tr><td>WhatsApp</td><td>(00) 00000-0000</td></tr>
+        <tr><td>E-mail</td><td>ateliê@courowechao.com.br</td></tr>
+        <tr><td>Instagram</td><td>@courowechao</td></tr>
+        <tr><td>Endereço</td><td>Vale do Sertão, s/n — BA</td></tr>
+      </table>
+      <p style="margin-top:16px;">Pedidos sob encomenda: conte de 9 a 14 dias úteis para o par ficar pronto, mais o prazo de entrega.</p>
+    `
+  };
+
+  const overlay = document.getElementById('modalOverlay');
+  const modalContent = document.getElementById('modalContent');
+
+  function openModal(key){
+    if(!modalData[key]) return;
+    modalContent.innerHTML = modalData[key];
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-modal]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(el.getAttribute('data-modal'));
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
